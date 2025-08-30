@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garden Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>🌱 Garden Game</h1>
+            <div class="stats">
+                <div class="stat">
+                    <span>💰 Money: </span>
+                    <span id="money">50</span>
+                </div>
+                <div class="stat">
+                    <span>🌾 Harvest: </span>
+                    <span id="harvest-count">0</span>
+                </div>
+                <div class="stat">
+                    <span>⭐ Stars: </span>
+                    <span id="stars">0</span>
+                </div>
+                <div class="stat">
+                    <span>🔄 Rebirths: </span>
+                    <span id="rebirths">0</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-content">
+            <div class="upgrades">
+                <h2>⚡ Upgrades</h2>
+                <div class="upgrade-tabs">
+                    <button class="tab-btn active" data-tab="growth">🌱 Growth</button>
+                    <button class="tab-btn" data-tab="money">💰 Money</button>
+                    <button class="tab-btn" data-tab="special">✨ Special</button>
+                </div>
+                <div class="upgrade-content">
+                    <div class="upgrade-tab active" id="growth-tab">
+                        <div class="upgrade-item" data-upgrade="faster_growth">
+                            <div class="upgrade-info">
+                                <span class="upgrade-name">🚀 Faster Growth</span>
+                                <span class="upgrade-desc">Plants grow 10% faster</span>
+                                <span class="upgrade-level">Level: <span id="faster_growth-level">0</span></span>
+                            </div>
+                            <button class="upgrade-btn" data-upgrade="faster_growth">
+                                <span class="upgrade-cost">⭐ <span id="faster_growth-cost">5</span></span>
+                            </button>
+                        </div>
+                        <div class="upgrade-item" data-upgrade="auto_harvest">
+                            <div class="upgrade-info">
+                                <span class="upgrade-name">🤖 Auto Harvest</span>
+                                <span class="upgrade-desc">Automatically harvest ready crops</span>
+                                <span class="upgrade-level">Level: <span id="auto_harvest-level">0</span></span>
+                            </div>
+                            <button class="upgrade-btn" data-upgrade="auto_harvest">
+                                <span class="upgrade-cost">⭐ <span id="auto_harvest-cost">50</span></span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="upgrade-tab" id="money-tab">
+                        <div class="upgrade-item" data-upgrade="better_prices">
+                            <div class="upgrade-info">
+                                <span class="upgrade-name">💎 Better Prices</span>
+                                <span class="upgrade-desc">Sell crops for 15% more money</span>
+                                <span class="upgrade-level">Level: <span id="better_prices-level">0</span></span>
+                            </div>
+                            <button class="upgrade-btn" data-upgrade="better_prices">
+                                <span class="upgrade-cost">⭐ <span id="better_prices-cost">10</span></span>
+                            </button>
+                        </div>
+                        <div class="upgrade-item" data-upgrade="starting_money">
+                            <div class="upgrade-info">
+                                <span class="upgrade-name">🏦 Starting Money</span>
+                                <span class="upgrade-desc">Start with +$50 after rebirth</span>
+                                <span class="upgrade-level">Level: <span id="starting_money-level">0</span></span>
+                            </div>
+                            <button class="upgrade-btn" data-upgrade="starting_money">
+                                <span class="upgrade-cost">⭐ <span id="starting_money-cost">15</span></span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="upgrade-tab" id="special-tab">
+                        <div class="upgrade-item" data-upgrade="lucky_harvest">
+                            <div class="upgrade-info">
+                                <span class="upgrade-name">🍀 Lucky Harvest</span>
+                                <span class="upgrade-desc">5% chance for double harvest</span>
+                                <span class="upgrade-level">Level: <span id="lucky_harvest-level">0</span></span>
+                            </div>
+                            <button class="upgrade-btn" data-upgrade="lucky_harvest">
+                                <span class="upgrade-cost">⭐ <span id="lucky_harvest-cost">25</span></span>
+                            </button>
+                        </div>
+                        <div class="upgrade-item" data-upgrade="mega_plot">
+                            <div class="upgrade-info">
+                                <span class="upgrade-name">🌍 Mega Garden</span>
+                                <span class="upgrade-desc">Unlock 20 more garden plots</span>
+                                <span class="upgrade-level">Level: <span id="mega_plot-level">0</span></span>
+                            </div>
+                            <button class="upgrade-btn" data-upgrade="mega_plot">
+                                <span class="upgrade-cost">⭐ <span id="mega_plot-cost">100</span></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="rebirth-section">
+                    <h3>🔄 Rebirth System</h3>
+                    <p>Reset progress but gain <strong>⭐ Stars</strong> for permanent upgrades!</p>
+                    <p>Next rebirth: <span id="rebirth-stars">0</span> ⭐ (Need $<span id="rebirth-requirement">1000</span>)</p>
+                    <button id="rebirth-btn" class="rebirth-btn" disabled>🔄 REBIRTH</button>
+                </div>
+            </div>
+
+            <div class="shop">
+                <h2>🛒 Seed Shop</h2>
+                <div class="seeds">
+                    <div class="seed-item" data-seed="carrot">
+                        <span>🥕 Carrot Seeds</span>
+                        <span class="price">$5</span>
+                        <button class="buy-btn" data-seed="carrot" data-price="5">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="tomato">
+                        <span>🍅 Tomato Seeds</span>
+                        <span class="price">$10</span>
+                        <button class="buy-btn" data-seed="tomato" data-price="10">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="corn">
+                        <span>🌽 Corn Seeds</span>
+                        <span class="price">$15</span>
+                        <button class="buy-btn" data-seed="corn" data-price="15">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="potato">
+                        <span>🥔 Potato Seeds</span>
+                        <span class="price">$8</span>
+                        <button class="buy-btn" data-seed="potato" data-price="8">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="lettuce">
+                        <span>🥬 Lettuce Seeds</span>
+                        <span class="price">$6</span>
+                        <button class="buy-btn" data-seed="lettuce" data-price="6">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="pepper">
+                        <span>🌶️ Pepper Seeds</span>
+                        <span class="price">$12</span>
+                        <button class="buy-btn" data-seed="pepper" data-price="12">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="cucumber">
+                        <span>🥒 Cucumber Seeds</span>
+                        <span class="price">$9</span>
+                        <button class="buy-btn" data-seed="cucumber" data-price="9">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="pumpkin">
+                        <span>🎃 Pumpkin Seeds</span>
+                        <span class="price">$20</span>
+                        <button class="buy-btn" data-seed="pumpkin" data-price="20">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="strawberry">
+                        <span>🍓 Strawberry Seeds</span>
+                        <span class="price">$18</span>
+                        <button class="buy-btn" data-seed="strawberry" data-price="18">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="eggplant">
+                        <span>🍆 Eggplant Seeds</span>
+                        <span class="price">$14</span>
+                        <button class="buy-btn" data-seed="eggplant" data-price="14">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="watermelon">
+                        <span>🍉 Watermelon Seeds</span>
+                        <span class="price">$25</span>
+                        <button class="buy-btn" data-seed="watermelon" data-price="25">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="wheat">
+                        <span>🌾 Wheat Seeds</span>
+                        <span class="price">$7</span>
+                        <button class="buy-btn" data-seed="wheat" data-price="7">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="broccoli">
+                        <span>🥦 Broccoli Seeds</span>
+                        <span class="price">$11</span>
+                        <button class="buy-btn" data-seed="broccoli" data-price="11">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="onion">
+                        <span>🧅 Onion Seeds</span>
+                        <span class="price">$6</span>
+                        <button class="buy-btn" data-seed="onion" data-price="6">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="radish">
+                        <span>🔴 Radish Seeds</span>
+                        <span class="price">$4</span>
+                        <button class="buy-btn" data-seed="radish" data-price="4">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="cabbage">
+                        <span>🥬 Cabbage Seeds</span>
+                        <span class="price">$9</span>
+                        <button class="buy-btn" data-seed="cabbage" data-price="9">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="apple">
+                        <span>🍎 Apple Seeds</span>
+                        <span class="price">$30</span>
+                        <button class="buy-btn" data-seed="apple" data-price="30">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="orange">
+                        <span>🍊 Orange Seeds</span>
+                        <span class="price">$32</span>
+                        <button class="buy-btn" data-seed="orange" data-price="32">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="banana">
+                        <span>🍌 Banana Seeds</span>
+                        <span class="price">$35</span>
+                        <button class="buy-btn" data-seed="banana" data-price="35">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="grape">
+                        <span>🍇 Grape Seeds</span>
+                        <span class="price">$28</span>
+                        <button class="buy-btn" data-seed="grape" data-price="28">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="cherry">
+                        <span>🍒 Cherry Seeds</span>
+                        <span class="price">$26</span>
+                        <button class="buy-btn" data-seed="cherry" data-price="26">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="peach">
+                        <span>🍑 Peach Seeds</span>
+                        <span class="price">$24</span>
+                        <button class="buy-btn" data-seed="peach" data-price="24">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="pear">
+                        <span>🍐 Pear Seeds</span>
+                        <span class="price">$22</span>
+                        <button class="buy-btn" data-seed="pear" data-price="22">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="pineapple">
+                        <span>🍍 Pineapple Seeds</span>
+                        <span class="price">$40</span>
+                        <button class="buy-btn" data-seed="pineapple" data-price="40">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="coconut">
+                        <span>🥥 Coconut Seeds</span>
+                        <span class="price">$45</span>
+                        <button class="buy-btn" data-seed="coconut" data-price="45">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="avocado">
+                        <span>🥑 Avocado Seeds</span>
+                        <span class="price">$38</span>
+                        <button class="buy-btn" data-seed="avocado" data-price="38">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="lemon">
+                        <span>🍋 Lemon Seeds</span>
+                        <span class="price">$29</span>
+                        <button class="buy-btn" data-seed="lemon" data-price="29">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="lime">
+                        <span>🍋‍🟩 Lime Seeds</span>
+                        <span class="price">$27</span>
+                        <button class="buy-btn" data-seed="lime" data-price="27">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="blueberry">
+                        <span>🫐 Blueberry Seeds</span>
+                        <span class="price">$21</span>
+                        <button class="buy-btn" data-seed="blueberry" data-price="21">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="kiwi">
+                        <span>🥝 Kiwi Seeds</span>
+                        <span class="price">$33</span>
+                        <button class="buy-btn" data-seed="kiwi" data-price="33">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="mango">
+                        <span>🥭 Mango Seeds</span>
+                        <span class="price">$36</span>
+                        <button class="buy-btn" data-seed="mango" data-price="36">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="bell_pepper">
+                        <span>🫑 Bell Pepper Seeds</span>
+                        <span class="price">$13</span>
+                        <button class="buy-btn" data-seed="bell_pepper" data-price="13">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="mushroom">
+                        <span>🍄 Mushroom Spores</span>
+                        <span class="price">$16</span>
+                        <button class="buy-btn" data-seed="mushroom" data-price="16">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="garlic">
+                        <span>🧄 Garlic Bulbs</span>
+                        <span class="price">$8</span>
+                        <button class="buy-btn" data-seed="garlic" data-price="8">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="ginger">
+                        <span>🫚 Ginger Root</span>
+                        <span class="price">$19</span>
+                        <button class="buy-btn" data-seed="ginger" data-price="19">Buy</button>
+                    </div>
+                    <div class="seed-item" data-seed="carambola">
+                        <span>⭐ Star Fruit Seeds</span>
+                        <span class="price">$42</span>
+                        <button class="buy-btn" data-seed="carambola" data-price="42">Buy</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="inventory">
+                <h3>📦 Inventory</h3>
+                <div class="seeds-inventory">
+                    <div class="inventory-item">
+                        <span>🥕 Carrot Seeds: </span>
+                        <span id="carrot-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍅 Tomato Seeds: </span>
+                        <span id="tomato-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🌽 Corn Seeds: </span>
+                        <span id="corn-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🥔 Potato Seeds: </span>
+                        <span id="potato-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🥬 Lettuce Seeds: </span>
+                        <span id="lettuce-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🌶️ Pepper Seeds: </span>
+                        <span id="pepper-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🥒 Cucumber Seeds: </span>
+                        <span id="cucumber-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🎃 Pumpkin Seeds: </span>
+                        <span id="pumpkin-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍓 Strawberry Seeds: </span>
+                        <span id="strawberry-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍆 Eggplant Seeds: </span>
+                        <span id="eggplant-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍉 Watermelon Seeds: </span>
+                        <span id="watermelon-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🌾 Wheat Seeds: </span>
+                        <span id="wheat-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🥦 Broccoli Seeds: </span>
+                        <span id="broccoli-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🧅 Onion Seeds: </span>
+                        <span id="onion-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🔴 Radish Seeds: </span>
+                        <span id="radish-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🥬 Cabbage Seeds: </span>
+                        <span id="cabbage-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍎 Apple Seeds: </span>
+                        <span id="apple-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍊 Orange Seeds: </span>
+                        <span id="orange-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍌 Banana Seeds: </span>
+                        <span id="banana-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍇 Grape Seeds: </span>
+                        <span id="grape-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍒 Cherry Seeds: </span>
+                        <span id="cherry-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍑 Peach Seeds: </span>
+                        <span id="peach-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍐 Pear Seeds: </span>
+                        <span id="pear-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍍 Pineapple Seeds: </span>
+                        <span id="pineapple-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🥥 Coconut Seeds: </span>
+                        <span id="coconut-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🥑 Avocado Seeds: </span>
+                        <span id="avocado-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍋 Lemon Seeds: </span>
+                        <span id="lemon-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍋‍🟩 Lime Seeds: </span>
+                        <span id="lime-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🫐 Blueberry Seeds: </span>
+                        <span id="blueberry-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🥝 Kiwi Seeds: </span>
+                        <span id="kiwi-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🥭 Mango Seeds: </span>
+                        <span id="mango-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🫑 Bell Pepper Seeds: </span>
+                        <span id="bell_pepper-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍄 Mushroom Spores: </span>
+                        <span id="mushroom-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🧄 Garlic Bulbs: </span>
+                        <span id="garlic-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🫚 Ginger Root: </span>
+                        <span id="ginger-seeds">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>⭐ Star Fruit Seeds: </span>
+                        <span id="carambola-seeds">0</span>
+                    </div>
+                </div>
+                <div class="harvest-inventory">
+                    <div class="inventory-item">
+                        <span>🥕 Carrots: </span>
+                        <span id="carrots">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍅 Tomatoes: </span>
+                        <span id="tomatoes">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🌽 Corn: </span>
+                        <span id="corn">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🥔 Potatoes: </span>
+                        <span id="potatoes">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🥬 Lettuce: </span>
+                        <span id="lettuce">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🌶️ Peppers: </span>
+                        <span id="peppers">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🥒 Cucumbers: </span>
+                        <span id="cucumbers">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🎃 Pumpkins: </span>
+                        <span id="pumpkins">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍓 Strawberries: </span>
+                        <span id="strawberries">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍆 Eggplants: </span>
+                        <span id="eggplants">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍉 Watermelons: </span>
+                        <span id="watermelons">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🌾 Wheat: </span>
+                        <span id="wheat">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🥦 Broccoli: </span>
+                        <span id="broccoli">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🧅 Onions: </span>
+                        <span id="onions">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🔴 Radishes: </span>
+                        <span id="radishes">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🥬 Cabbages: </span>
+                        <span id="cabbages">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍎 Apples: </span>
+                        <span id="apples">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍊 Oranges: </span>
+                        <span id="oranges">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍌 Bananas: </span>
+                        <span id="bananas">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍇 Grapes: </span>
+                        <span id="grapes">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍒 Cherries: </span>
+                        <span id="cherries">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍑 Peaches: </span>
+                        <span id="peaches">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍐 Pears: </span>
+                        <span id="pears">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍍 Pineapples: </span>
+                        <span id="pineapples">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🥥 Coconuts: </span>
+                        <span id="coconuts">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🥑 Avocados: </span>
+                        <span id="avocados">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍋 Lemons: </span>
+                        <span id="lemons">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍋‍🟩 Limes: </span>
+                        <span id="limes">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🫐 Blueberries: </span>
+                        <span id="blueberries">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🥝 Kiwis: </span>
+                        <span id="kiwis">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🥭 Mangos: </span>
+                        <span id="mangos">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🫑 Bell Peppers: </span>
+                        <span id="bell_peppers">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🍄 Mushrooms: </span>
+                        <span id="mushrooms">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🧄 Garlic: </span>
+                        <span id="garlic">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>🫚 Ginger: </span>
+                        <span id="ginger">0</span>
+                    </div>
+                    <div class="inventory-item">
+                        <span>⭐ Star Fruits: </span>
+                        <span id="carambolas">0</span>
+                    </div>
+                </div>
+                <button id="sell-all" class="sell-btn">💰 Sell All Harvest</button>
+            </div>
+
+            <div class="garden">
+                <h2>🌱 Garden</h2>
+                <div class="garden-grid">
+                    <!-- Garden plots will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
